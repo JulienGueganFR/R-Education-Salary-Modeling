@@ -44,4 +44,4 @@ df_analyse_detaillee <- df %>%
 
 # On vérifie le résultat
 # La commande 'levels' nous montre bien toutes les nouvelles catégories dans l'ordre
-levels(df_analyse_detaillee$niveau_etude_detaille)
+levels = levels(df_analyse_detaillee$niveau_etude_detaille)
