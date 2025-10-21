@@ -1,22 +1,12 @@
-# ===================================================================
-# SCRIPT D'ANALYSE ÉCONOMÉTRIQUE : RENDEMENT DE L'ÉDUCATION SUR LE SALAIRE
-# Auteur: Votre Nom
-# Date: 14/10/2025
-# ===================================================================
-
-# --- Étape 1 : Chargement des bibliothèques nécessaires ---
-# install.packages(c("readxl", "dplyr"))
 library(readxl)
 library(dplyr)
 
-# --- Étape 2 : Chargement des données ---
 tryCatch({
   df <- read_excel("raw_data/sujet1_clean.xlsx")
 }, error = function(e) {
   stop("Le fichier 'raw_data/sujet1_clean.xlsx' n'a pas été trouvé. Veuillez vérifier le chemin d'accès.")
 })
 
-# --- Étape 3 : Préparation de la variable "Niveau d'étude" ---
 df_prepare <- df %>%
   mutate(
     niveau_etude_detaille = case_when(
@@ -38,7 +28,6 @@ df_prepare <- df %>%
       TRUE ~ "Non défini"
     )
   ) %>%
-  # On s'assure que la variable est un facteur avec le bon ordre de base
   mutate(
     niveau_etude_detaille = factor(niveau_etude_detaille,
                                    levels = c("Aucun diplôme", "Primaire (CEP)", "Brevet (BEPC)",
@@ -47,22 +36,12 @@ df_prepare <- df %>%
                                               "Licence / Maîtrise - général", "Licence / Maîtrise - pro",
                                               "Master recherche / DEA", "Master pro / DESS / Grande École",
                                               "Master non différencié", "Doctorat"),
-                                   ordered = FALSE) # IMPORTANT: ordered = FALSE pour la régression
+                                   ordered = FALSE)
   )
 
-# --- Étape 4 : Préparation des données pour la régression ---
-# On crée un jeu de données final, sans valeurs manquantes pour les variables du modèle.
 df_model <- df_prepare %>%
   filter(niveau_etude_detaille != "Non défini" & !is.na(salred) & salred > 0)
-# Le filtre salred > 0 est une sécurité pour le log() qui n'accepte pas les valeurs <= 0.
 
-
-# --- Étape 5 : Estimation du modèle de régression log-linéaire ---
-# On modélise le logarithme du salaire en fonction du niveau d'étude.
-# Le modèle log-lin permet d'interpréter les coefficients comme des rendements en pourcentage.
 modele_rendement_education <- lm(log(salred) ~ niveau_etude_detaille, data = df_model)
 
-
-# --- Étape 6 : Affichage du tableau de résultats complet ---
-# C'est ce tableau que vous devez me fournir.
-summary(modele_rendement_education)
+ summary(modele_rendement_education)
