@@ -45,3 +45,4 @@ df_model <- df_prepare %>%
 modele_rendement_education <- lm(log(salred) ~ niveau_etude_detaille, data = df_model)
 
  summary(modele_rendement_education)
+ 
